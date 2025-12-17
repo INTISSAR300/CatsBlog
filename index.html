@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cats Blog</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Aladin&family=Karla:wght@200..800&display=swap" rel="stylesheet">
+    <!-- Main Styles -->
+    <link rel="stylesheet" href="style.css">
+    <!-- GSAP CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
+</head>
+
+<body>
+
+<div class="page">
+
+    <!-- ================= SECTION ONE ================= -->
+    <section class="section section-hero">
+        <div class="hero-card">
+            <img src="images/img1.webp" alt="Cat in a box" class="hero-card__image">
+            <p class="hero-card__quote">
+                Cats remind us that independence and affection can coexist,
+                and that love doesn’t lose its value <br>
+                just because it’s freely chosen
+            </p>
+        </div>
+    </section>
+
+    <!-- ================= SECTION TWO ================= -->
+    <section class="section section-gallery">
+
+        <div class="gallery-card">
+            <img src="images/img2.webp" alt="Cat image 2" class="gallery-card__image gallery-card__image--left">
+            <img src="images/img3.webp" alt="Cat image 3" class="gallery-card__image gallery-card__image--right">
+
+            <!-- Decorative squares -->
+            <div class="gallery-card__decor">
+                <div class="gallery-card__square"></div>
+                <div class="gallery-card__square"></div>
+                <div class="gallery-card__square"></div>
+                <div class="gallery-card__square"></div>
+            </div>
+        </div>
+
+        <p class="gallery-quote">
+            “Cats move through the <br>
+            world with a gentle <br>
+            confidence, reminding <br>
+            us that strength doesn’t <br>
+            need noise and love <br>
+            doesn’t need demands.”
+        </p>
+
+        <!-- Side decorative elements -->
+        <div class="side-decor">
+            <div class="side-decor__item"></div>
+            <div class="side-decor__item"></div>
+            <div class="side-decor__item"></div>
+            <div class="side-decor__item"></div>
+            <div class="side-decor__item"></div>
+            <div class="side-decor__item"></div>
+            <div class="side-decor__item"></div>
+            <div class="side-decor__item"></div>
+            <div class="side-decor__item"></div>
+            <div class="side-decor__item"></div>
+            <div class="side-decor__item"></div>
+            <div class="side-decor__item"></div>
+            <div class="side-decor__item"></div>
+        </div>
+
+    </section>
+
+    <!-- ================= SECTION THREE ================= -->
+    <section class="section section-quotes">
+
+        <h3 class="section-title">Happiness is a warm cat</h3>
+
+        <!-- Quote Block 1 -->
+        <div class="quote-row">
+            <img src="images/img4.webp" alt="Cat image 4" class="quote-row__image--left">
+
+            <p class="quote-row__text">
+                A cat doesn’t fix your problems, but
+                they sit with you long enough to <br>
+                make them feel lighter
+            </p>
+
+            <img src="images/img5.webp" alt="Cat image 5" class="quote-row__image--right">
+        </div>
+
+        <!-- Quote Block 2 -->
+        <div class="quote-row">
+            <p class="quote-row__text--offset">
+                A house is not a home without a cat
+            </p>
+
+            <img src="images/img6.webp" alt="Cat image 6" class="quote-row__image--center">
+
+            <p class="quote-row__text--secondary">
+                “With every graceful step <br>
+                and careful glance, a cat <br>
+                carries centuries of <br>
+                mystery, elegance, and <br>
+                untold stories in their eyes.”
+            </p>
+        </div>
+
+        <!-- Quote Block 3 -->
+        <div class="quote-row">
+            <img src="images/img7.webp" alt="Cat image 7" class="quote-row__image--left-large">
+
+            <p class="quote-row__text">
+                “Cats teach us that not everything in <br>
+                nature has a purpose.”
+            </p>
+
+            <img src="images/img8.webp" alt="Cat image 8" class="quote-row__image--right-large">
+        </div>
+
+    </section>
+
+</div>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+    <img src="images/cat.webp" alt="Footer cat illustration">
+</footer>
+
+</body>
+
+<!-- ================= GSAP SCROLLING ================= -->
+<script>
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Function to animate any element continuously on scroll
+  function animateOnScroll(selector, yDistance = 100, duration = 1.5) {
+    gsap.fromTo(selector, 
+      { y: yDistance, opacity: 0 }, 
+      {
+        y: 0,
+        opacity: 1,
+        duration: duration,
+        ease: "power2.out",
+        scrollTrigger: {
+          trigger: selector,
+          start: "top 85%",
+          end: "bottom 15%",
+          toggleActions: "play reverse play reverse", // <-- plays when scrolling down & reverses when scrolling up
+        }
+      }
+    );
+  }
+
+  // Animate hero-card
+  animateOnScroll(".hero-card", 100, 1.5);
+
+  // Animate gallery-card
+  animateOnScroll(".gallery-card", 100, 1.5);
+
+  // Animate gallery-quote
+  animateOnScroll(".gallery-quote", 80, 1.2);
+
+  // Animate each quote-row individually
+  gsap.utils.toArray(".quote-row").forEach(row => {
+    animateOnScroll(row, 100, 1.5);
+  });
+</script>
+</html>

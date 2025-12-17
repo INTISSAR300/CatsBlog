@@ -1,0 +1,297 @@
+/* ================= ROOT VARIABLES ================= */
+:root {
+    --bg-body-color: #ffe4a1;
+    --text-color: #97322d;
+
+    /* Typography */
+    --font-primary: "Aladin", system-ui;
+    --font-weight-bold: 400;
+}
+/* ================= SMOOTH SCROLL ================= */
+html {
+    scroll-behavior: smooth;
+}
+
+
+/* ================= GLOBAL STYLES ================= */
+body {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    background-color: var(--bg-body-color);
+    font-family: var(--font-primary);
+}
+
+/* ================= SECTION ONE ================= */
+.hero-card {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.hero-card__image {
+    width: 300px;
+    height: 300px;
+}
+
+.hero-card__quote {
+    font-weight: 600;
+    font-size: 25px;
+    color: var(--text-color);
+    width: 500px;
+    margin-left: 50px;
+    letter-spacing: 2px;
+    align-self: center;
+}
+
+/* ================= SECTION TWO ================= */
+.section-gallery {
+    display: flex;
+}
+
+.gallery-card {
+    display: flex;
+    border: 3px solid var(--text-color);
+    padding: 20px;
+    border-radius: 25px;
+    width: 500px;
+    margin-top: 25px;
+    transform: translateX(530px);
+    position: relative;
+}
+
+.gallery-card__image--left {
+    width: 200px;
+    height: 200px;
+}
+
+.gallery-card__image--right {
+    width: 200px;
+    margin-left: 60px;
+}
+
+/* Decorative squares */
+.gallery-card__decor {
+    display: flex;
+    position: absolute;
+    top: 230px;
+    left: 20px;
+}
+
+.gallery-card__square {
+    height: 40px;
+    width: 30px;
+    background-color: var(--text-color);
+    margin: 10px;
+}
+
+/* Quote beside gallery */
+.gallery-quote {
+    transform: translateX(-330px);
+    align-self: center;
+    font-weight: 600;
+    font-size: 25px;
+    color: var(--text-color);
+    letter-spacing: 2px;
+    line-height: 35px;
+}
+
+/* Side decorative elements */
+.side-decor__item {
+    height: 10px;
+    width: 7px;
+    background-color: var(--text-color);
+    margin: 10px;
+    transform: translateX(250px);
+    position: relative;
+    top: 40px;
+}
+
+/* ================= SECTION THREE ================= */
+.section-title {
+    text-align: center;
+    color: #97322d89;
+    font-size: 3rem;
+}
+
+.quote-row {
+    display: flex;
+    justify-content: center;
+    color: var(--text-color);
+    font-weight: 600;
+    font-size: 25px;
+}
+
+/* Images */
+.quote-row__image--left {
+    width: 310px;
+    height: 350px;
+    transform: translateX(-45px);
+}
+
+.quote-row__image--right {
+    width: 210px;
+    height: 250px;
+    transform: translate(50px, -25px);
+}
+
+.quote-row__image--center {
+    width: 300px;
+    height: 450px;
+    transform: translate(20px, -100px);
+}
+
+.quote-row__image--left-large {
+    width: 310px;
+    height: 350px;
+    transform: translate(-10px, -200px);
+}
+
+.quote-row__image--right-large {
+    width: 300px;
+    height: 450px;
+    transform: translate(80px, -200px);
+}
+
+/* Text */
+.quote-row__text {
+    text-align: center;
+    width: 300px;
+    transform: translateX(30px);
+}
+
+.quote-row__text--offset {
+    transform: translate(-50px, 100px);
+}
+
+.quote-row__text--secondary {
+    transform: translate(90px, -20px);
+}
+
+/* ================= FOOTER ================= */
+.footer img {
+    width: 100%;
+    height: 100%;
+}
+
+
+
+
+/* ================= RESPONSIVE PART ================= */
+
+/* ---------- Large Tablets & Small Laptops ---------- */
+@media (max-width: 1200px) {
+
+    .hero-card__quote {
+        width: 400px;
+        margin-left: 30px;
+        font-size: 22px;
+    }
+
+    .section-gallery {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .gallery-card {
+        transform: translateX(0);
+        width: 90%;
+    }
+
+    .gallery-quote {
+        transform: translateX(0);
+        text-align: center;
+        margin-top: 20px;
+    }
+
+    .side-decor__item {
+        display: none;
+    }
+
+    .quote-row {
+        flex-wrap: wrap;
+    }
+}
+
+/* ---------- Tablets & Phones ---------- */
+@media (max-width: 768px) {
+
+    .hero-card {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .hero-card__image {
+        width: 250px;
+        height: 250px;
+    }
+
+    .hero-card__quote {
+        width: 90%;
+        margin-left: 0;
+        text-align: center;
+        font-size: 20px;
+    }
+
+    .gallery-card {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .gallery-card__image--right {
+        margin-left: 0;
+        margin-top: 15px;
+    }
+
+    .gallery-card__decor {
+        top: auto;
+        bottom: -20px;
+    }
+
+    .quote-row {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .quote-row__text,
+    .quote-row__text--offset,
+    .quote-row__text--secondary {
+        width: 90%;
+        transform: none;
+        margin: 15px 0;
+    }
+
+    .quote-row__image--left,
+    .quote-row__image--right,
+    .quote-row__image--center,
+    .quote-row__image--left-large,
+    .quote-row__image--right-large {
+        transform: none;
+        width: 90%;
+        height: auto;
+        margin: 15px 0;
+    }
+}
+
+/* ---------- Small Phones ---------- */
+@media (max-width: 480px) {
+
+    .hero-card__image {
+        width: 200px;
+        height: 200px;
+    }
+
+    .section-title {
+        font-size: 2.2rem;
+    }
+
+    .gallery-card__decor {
+        display: none;
+    }
+
+    .quote-row {
+        font-size: 20px;
+    }
+}
+
